@@ -1,0 +1,29 @@
+# Data lives on the drive, not in git (see README)
+/manuals/
+/views/
+/tiles/*.pmtiles
+/tiles/places-*.json
+/tiles/regions/
+/tiles/tiles.json
+/maps/*.pdf
+/_meta/
+/_downloads/
+/_build/
+/catalog.csv
+/_ui/data.js
+/_ui/search.js
+/_ui/toc/
+/_ui/maps.js
+
+# Local copies and tool folders
+/index.previous.html
+/index.v*.html
+/.claude/
+/Claude outputs/
+__pycache__/
+*.pyc
+*.part
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

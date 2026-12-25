@@ -1,0 +1,14 @@
+{
+  "name": "fmv-build",
+  "private": true,
+  "description": "Build-time Node packages for the Field Manual Vault map scripts (copied to _build/npm/package.json).",
+  "dependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "jspdf": "4.2.1",
+    "maplibre-contour": "0.2.0",
+    "maplibre-gl": "6.20.0",
+    "mgrs": "2.2.0",
+    "pbf": "5.2.1",
+    "pmtiles": "4.5.0"
+  }
+}

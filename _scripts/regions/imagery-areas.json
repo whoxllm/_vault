@@ -1,0 +1,202 @@
+{
+"US": {
+"name": "Whole US",
+"tiles": 771319
+},
+"AL": {
+"name": "Alabama",
+"tiles": 168317
+},
+"AZ": {
+"name": "Arizona",
+"tiles": 373706
+},
+"AR": {
+"name": "Arkansas",
+"tiles": 180865
+},
+"CA": {
+"name": "California",
+"tiles": 563311
+},
+"CO": {
+"name": "Colorado",
+"tiles": 382328
+},
+"CT": {
+"name": "Connecticut",
+"tiles": 22532
+},
+"DE": {
+"name": "Delaware",
+"tiles": 10043
+},
+"DC": {
+"name": "District of Columbia",
+"tiles": 710
+},
+"FL": {
+"name": "Florida",
+"tiles": 182147
+},
+"GA": {
+"name": "Georgia",
+"tiles": 189467
+},
+"ID": {
+"name": "Idaho",
+"tiles": 368004
+},
+"IL": {
+"name": "Illinois",
+"tiles": 226678
+},
+"IN": {
+"name": "Indiana",
+"tiles": 142391
+},
+"IA": {
+"name": "Iowa",
+"tiles": 230821
+},
+"KS": {
+"name": "Kansas",
+"tiles": 299778
+},
+"KY": {
+"name": "Kentucky",
+"tiles": 151092
+},
+"LA": {
+"name": "Louisiana",
+"tiles": 155334
+},
+"ME": {
+"name": "Maine",
+"tiles": 156656
+},
+"MD": {
+"name": "Maryland",
+"tiles": 49364
+},
+"MA": {
+"name": "Massachusetts",
+"tiles": 42222
+},
+"MI": {
+"name": "Michigan",
+"tiles": 432028
+},
+"MN": {
+"name": "Minnesota",
+"tiles": 411173
+},
+"MS": {
+"name": "Mississippi",
+"tiles": 156518
+},
+"MO": {
+"name": "Missouri",
+"tiles": 256865
+},
+"MT": {
+"name": "Montana",
+"tiles": 698264
+},
+"NE": {
+"name": "Nebraska",
+"tiles": 311517
+},
+"NV": {
+"name": "Nevada",
+"tiles": 412022
+},
+"NH": {
+"name": "New Hampshire",
+"tiles": 44156
+},
+"NJ": {
+"name": "New Jersey",
+"tiles": 34291
+},
+"NM": {
+"name": "New Mexico",
+"tiles": 396139
+},
+"NY": {
+"name": "New York",
+"tiles": 230131
+},
+"NC": {
+"name": "North Carolina",
+"tiles": 180924
+},
+"ND": {
+"name": "North Dakota",
+"tiles": 345531
+},
+"OH": {
+"name": "Ohio",
+"tiles": 176327
+},
+"OK": {
+"name": "Oklahoma",
+"tiles": 241988
+},
+"OR": {
+"name": "Oregon",
+"tiles": 416836
+},
+"PA": {
+"name": "Pennsylvania",
+"tiles": 182522
+},
+"RI": {
+"name": "Rhode Island",
+"tiles": 7044
+},
+"SC": {
+"name": "South Carolina",
+"tiles": 105654
+},
+"SD": {
+"name": "South Dakota",
+"tiles": 338409
+},
+"TN": {
+"name": "Tennessee",
+"tiles": 149889
+},
+"TX": {
+"name": "Texas",
+"tiles": 817118
+},
+"UT": {
+"name": "Utah",
+"tiles": 316055
+},
+"VT": {
+"name": "Vermont",
+"tiles": 45596
+},
+"VA": {
+"name": "Virginia",
+"tiles": 155650
+},
+"WA": {
+"name": "Washington",
+"tiles": 338152
+},
+"WV": {
+"name": "West Virginia",
+"tiles": 96361
+},
+"WI": {
+"name": "Wisconsin",
+"tiles": 292004
+},
+"WY": {
+"name": "Wyoming",
+"tiles": 403419
+}
+}
