@@ -821,7 +821,7 @@ function homeHtml(){
     '<div class="me"><b>Index</b><span class="t">You are here</span></div>',
     cell('data-pg="era"', "By era", "From the 1930s to today", ALLV.era.length + " decades"),
     cell('data-pg="co"', "Vault shelf", "How the vault itself files them", ALLV.co.length + " shelves"),
-    cell('data-pg="map"', "Map", "Continental US with an MGRS grid, offline", "needs the launcher"),
+    cell('data-pg="map"', "Map", "Continental US with an MGRS grid, offline", window.FMVAndroid ? "offline" : "needs the launcher"),
     rec.length ? cell('data-pg="recent"', "Recently opened", D[rec[0]].d + " " + D[rec[0]].t, rec.length + " opened") : cell('data-pg="maps"', "Saved map sheets", "Sheets you printed from the map", fmt(SHEETS.length) + " saved")
   ];
   var kmax = Math.max.apply(null, KINDS.map(function(k){ return KCOUNT[k.k] || 0; })) || 1;
@@ -829,8 +829,8 @@ function homeHtml(){
   var h = '<div class="dv q"><div class="qgrid"><section class="qc" aria-label="Shelves and subjects">' + shelves + '<div class="qh"><h2>Subjects</h2><span class="qr"><span class="small">Bars compare subjects by number of publications</span></span></div><ol class="toc">' + rows + "</ol></section>";
   h += '<section class="qa" aria-label="Ways in"><div><h2>Ways in</h2><p class="lead">Other ways into the same ' + fmt(TOTAL.all) + " publications.</p></div>";
   h += '<div class="adj">' + g.join("") + "</div>";
-  h += '<p class="qfacts">' + fmt(TOTAL.all) + " U.S. military publications in " + fmt(D.length) + " editions, all on this drive. Search covers numbers, titles, summaries and chapter headings. Everything works without internet; the map needs the vault started with its launcher.</p>";
-  h += '<div class="acts"><button type="button" class="btn go" data-go="cur">Current doctrine</button><button type="button" class="btn" data-pg="map">Open the map</button>' + (rec.length ? '<a class="btn" href="' + esc(mHash(rec[0])) + '">Back to ' + esc(D[rec[0]].d) + "</a>" : "") + "</div>";
+  h += '<p class="qfacts">' + fmt(TOTAL.all) + " U.S. military publications in " + fmt(D.length) + " editions, all on this drive. Search covers numbers, titles, summaries and chapter headings. Everything works without internet" + (window.FMVAndroid ? "." : "; the map needs the vault started with its launcher.") + "</p>";
+  h += '<div class="acts"><button type="button" class="btn go" data-go="cur">Current doctrine</button><button type="button" class="btn" data-pg="map">Open the map</button>' + (rec.length ? '<a class="btn" href="' + esc(mHash(rec[0])) + '">Back to ' + esc(D[rec[0]].d) + "</a>" : "") + (window.FMVAndroid ? '<button type="button" class="btn" data-android="folder">Change vault folder</button>' : "") + "</div>" + (window.FMVAndroid ? '<p class="small">Vault folder: ' + esc(FMVAndroid.folderName()) + "</p>" : "");
   return h + "</section></div></div>";
 }
 function renderHomeScale(){
@@ -1228,6 +1228,7 @@ function select(i, replace){ var o = clone(st); o.m = i; o.trail = []; go(o, rep
 document.addEventListener("click", function(e){
   var t = e.target.closest("button,a"); if (!t) return;
   if (t.tagName === "A" && t.getAttribute("href") === "#" && (t.dataset.pick || t.dataset.pg || t.dataset.go)) e.preventDefault();
+  if (t.dataset.android === "folder" && window.FMVAndroid){ FMVAndroid.pickFolder(); return; }
   if (t.hasAttribute("data-open")){ addRecent(+t.dataset.open); return; }
   if (t.dataset.scope){ var o = clone(st); o.scope = t.dataset.scope; go(o, true); return; }
   if (t.dataset.home){ e.preventDefault(); $("q").value = ""; go(blank()); return; }
