@@ -29,8 +29,25 @@ android {
         versionName = "0.1.$runNumber"
     }
 
+    // release signing: the workflow writes the key from the FMV_KEYSTORE secret and passes its password
+    val keystorePath = System.getenv("FMV_KEYSTORE_FILE")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("FMV_KEY_PASSWORD")
+                keyAlias = "fmv"
+                keyPassword = System.getenv("FMV_KEY_PASSWORD")
+                storeType = "PKCS12"
+            }
+        }
+    }
+
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

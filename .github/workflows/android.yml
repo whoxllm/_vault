@@ -27,21 +27,25 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # keeps the same debug signing key between builds, so a new APK installs over the old one
-      - uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: fmv-debug-keystore-v1
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
 
+      - name: Write the signing key
+        env:
+          FMV_KEYSTORE: ${{ secrets.FMV_KEYSTORE }}
+        run: |
+          test -n "$FMV_KEYSTORE" || { echo "The FMV_KEYSTORE secret is missing"; exit 1; }
+          echo "$FMV_KEYSTORE" | base64 -d > "$RUNNER_TEMP/fmv-release.jks"
+
       - name: Build the APK
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+        env:
+          FMV_KEYSTORE_FILE: ${{ runner.temp }}/fmv-release.jks
+          FMV_KEY_PASSWORD: ${{ secrets.FMV_KEY_PASSWORD }}
+        run: gradle -p android assembleRelease --no-daemon --stacktrace
 
       - name: Name the file
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "FieldManualVault-${{ github.run_number }}.apk"
+        run: cp android/app/build/outputs/apk/release/app-release.apk "FieldManualVault-${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
