@@ -86,8 +86,10 @@ async function create(host, app, view) {
   }
 
   const start = view.ll || store.get("ll", null) || [M.base.center[1], M.base.center[0], M.base.centerZoom || 7];
+  // keep the view inside the map data: no panning past its edges, no zooming out beyond it
+  const bb = M.base.bounds, maxBounds = Array.isArray(bb) && bb.length === 4 ? [[bb[0], bb[1]], [bb[2], bb[3]]] : undefined;
   M.map = new maplibregl.Map({
-    container: "fmvMap", style: currentStyle(), center: [start[1], start[0]], zoom: start[2], minZoom: 3, maxZoom: 17.5,
+    container: "fmvMap", style: currentStyle(), center: [start[1], start[0]], zoom: start[2], minZoom: 3, maxZoom: 17.5, maxBounds,
     attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
     fadeDuration: 150, localIdeographFontFamily: false, hash: false,
   });
