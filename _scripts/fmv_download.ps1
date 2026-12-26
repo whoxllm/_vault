@@ -1,21 +1,32 @@
 # >_vault mirror: download -> verify zip -> extract -> verify every file -> delete zip.
 # Resumable: re-run any time; finished archives are listed in _meta\done_archives.txt.
-param([string]$Root = 'C:\FMV', [string]$Tag = 'vault-2026-11-09')
+# Run from the vault folder: powershell -ExecutionPolicy Bypass -File _scripts\fmv_download.ps1
+# EPUB copies are skipped unless you add -WithEpub (they add about 27 GB and the app does not use them).
+param([string]$Root = (Split-Path -Parent $PSScriptRoot), [string]$Tag = 'vault-2026-11-09', [switch]$WithEpub)
 $ErrorActionPreference = 'Stop'
 # keep the laptop awake (not the screen) while this runs
 Add-Type -Namespace Fmv -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
 [Fmv.Power]::SetThreadExecutionState([uint32]2147483649) | Out-Null
 $curl = 'C:\Program Files\Git\mingw64\bin\curl.exe'; if (-not (Test-Path $curl)) { $curl = 'curl.exe' }
 $base = "https://github.com/mobius29er/militaryManuals/releases/download/$Tag"
+# Two sets: the source archive, and the manuals added later, hosted on this project's own release.
+$sets = @(
+  @{ Base = $base; Archives = 'archives.tsv'; Members = 'members.tsv' },
+  @{ Base = 'https://github.com/whoxllm/_vault/releases/download/manuals-additions-2026-12'; Archives = 'additions-archives.tsv'; Members = 'additions-members.tsv' }
+)
 $dl = Join-Path $Root '_downloads'; $meta = Join-Path $Root '_meta'
 $log = Join-Path $meta 'download_log.txt'; $done = Join-Path $meta 'done_archives.txt'; $status = Join-Path $meta 'STATUS.txt'
 [IO.Directory]::CreateDirectory($dl) | Out-Null
 function Log($m) { $l = '{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $m; Add-Content -LiteralPath $log $l; Write-Host $l }
 function Sha($p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower() }
 
-$archives = Import-Csv -LiteralPath (Join-Path $meta 'archives.tsv') -Delimiter "`t" -Header Name, Bytes, Sha
-$members  = Import-Csv -LiteralPath (Join-Path $meta 'members.tsv')  -Delimiter "`t" -Header Archive, Member, Bytes, Sha |
-            Group-Object Archive -AsHashTable -AsString
+$archives = @(); $members = @{}
+foreach ($set in $sets) {
+  $archives += Import-Csv -LiteralPath (Join-Path $meta $set.Archives) -Delimiter "`t" -Header Name, Bytes, Sha |
+              Select-Object *, @{ n = 'Base'; e = { $set.Base } }
+  Import-Csv -LiteralPath (Join-Path $meta $set.Members) -Delimiter "`t" -Header Archive, Member, Bytes, Sha |
+    Group-Object Archive | ForEach-Object { $members[$_.Name] = $_.Group }
+}
 $finished = @{}; if (Test-Path -LiteralPath $done) { Get-Content -LiteralPath $done | ForEach-Object { $finished[$_] = 1 } }
 
 # index.json (full metadata, kept with the archive)
@@ -33,17 +44,18 @@ foreach ($a in $archives) {
   $zp = Join-Path $dl $a.Name; $ok = $false
   for ($try = 1; $try -le 4 -and -not $ok; $try++) {
     $have = if (Test-Path -LiteralPath $zp) { (Get-Item -LiteralPath $zp).Length } else { 0 }
-    if ($have -lt [int64]$a.Bytes) { & $curl -sSL --fail --retry 5 --retry-delay 10 -C - -o $zp "$base/$($a.Name)" }
+    if ($have -lt [int64]$a.Bytes) { & $curl -sSL --fail --retry 5 --retry-delay 10 -C - -o $zp "$($a.Base)/$($a.Name)" }
     if ((Test-Path -LiteralPath $zp) -and (Sha $zp) -eq $a.Sha) { $ok = $true }
     else { Log "RETRY $($a.Name) attempt $try (hash/size mismatch)"; Remove-Item -LiteralPath $zp -ErrorAction SilentlyContinue }
   }
   if (-not $ok) { Log "FAIL $($a.Name) download"; $failed += $a.Name; continue }
 
-  & tar.exe -xf $zp -C $Root
+  if ($WithEpub) { & tar.exe -xf $zp -C $Root } else { & tar.exe -xf $zp -C $Root --exclude '*.epub' }
   if ($LASTEXITCODE -ne 0) { Log "FAIL $($a.Name) extract (tar exit $LASTEXITCODE)"; $failed += $a.Name; continue }
 
   $bad = @()
   foreach ($m in $members[$a.Name]) {
+    if (-not $WithEpub -and $m.Member -like '*.epub') { continue }
     $p = Join-Path $Root ($m.Member -replace '/', '\')
     if (-not (Test-Path -LiteralPath $p) -or (Sha $p) -ne $m.Sha) { $bad += $m.Member }
   }

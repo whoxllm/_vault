@@ -4,7 +4,12 @@
 /tiles/*.pmtiles
 /tiles/regions/*/*.pmtiles
 /maps/*.pdf
-/_meta/
+/_meta/*
+!/_meta/archives.tsv
+!/_meta/members.tsv
+!/_meta/SHA256SUMS
+!/_meta/additions-archives.tsv
+!/_meta/additions-members.tsv
 /_downloads/
 /_build/
 /_ui/maps.js
