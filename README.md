@@ -14,8 +14,7 @@ Free to use/modify as needed to tailor to your use case.
 | A manual | ![A manual, light](docs/screenshots/desktop-manual-light.jpg) | ![A manual, dark](docs/screenshots/desktop-manual-dark.jpg) |
 | Search | ![Search, light](docs/screenshots/desktop-search-light.jpg) | ![Search, dark](docs/screenshots/desktop-search-dark.jpg) |
 | Map, whole US | ![Map of the whole US, light](docs/screenshots/desktop-us-light.jpg) | ![Map of the whole US, dark](docs/screenshots/desktop-us-dark.jpg) |
-| Map, a town | ![Map of Palo Alto, light](docs/screenshots/desktop-town-light.jpg) | ![Map of Palo Alto, dark](docs/screenshots/desktop-town-dark.jpg) |
-| Map, terrain | ![Map, light](docs/screenshots/desktop-map-light.jpg) | ![Map, dark](docs/screenshots/desktop-map-dark.jpg) |
+| Map, close up | ![Map of Palo Alto, light](docs/screenshots/desktop-town-light.jpg) | ![Map of Palo Alto, dark](docs/screenshots/desktop-town-dark.jpg) |
 
 On a phone:
 
