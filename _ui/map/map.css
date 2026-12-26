@@ -82,8 +82,11 @@
 
 /* Quadrangle look: square sheet edges, ink linework, no glow */
 .mhud,.mtools button,.msheet,.mopt,.mseg,.mbig,.mbtn,.msat,.mframe{border:1.5px solid var(--ink);border-radius:0}
-.mhud{background:color-mix(in srgb,var(--paper) 94%,transparent);color:var(--ink2);font-size:12.5px}
-.mhud .mg{font-weight:800;font-stretch:75%;font-size:24px;letter-spacing:0;color:var(--ink)}
+.mhud{background:color-mix(in srgb,var(--paper) 94%,transparent);color:var(--ink2);font-size:11.5px;padding:7px 11px;gap:2px}
+.mhud .mg{font-weight:800;font-stretch:75%;font-size:19px;letter-spacing:0;color:var(--ink)}
+.mhud .mdec{font-size:10.5px}
+.mhud.off{display:none}
+@media (max-width:900px){.mhud{right:auto;max-width:calc(100% - 84px);padding:6px 9px}.mhud .mg{font-size:17px}}
 .mtools button{background:var(--paper);color:var(--ink)}
 .mtools button:hover{border-color:var(--ink);background:var(--sheet);color:var(--ink)}
 .mtools button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--onink)}

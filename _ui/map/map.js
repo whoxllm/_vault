@@ -27,7 +27,7 @@ function loadCss(href) {
 }
 
 const I = {
-  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', grid: '<path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>',
   layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
   locate: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
   print: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M7 14h10v7H7z"/>',
@@ -142,7 +142,7 @@ function buildChrome() {
   const w = M.host.querySelector(".mapwrap");
   w.insertAdjacentHTML("beforeend", `
     <div class="mcross" aria-hidden="true"></div>
-    <div class="mhud" id="mHud" aria-live="off">
+    <div class="mhud${store.get("hud", true) ? "" : " off"}" id="mHud" aria-live="off">
       <div class="mg" id="mMgrs">—</div>
       <div class="mrow"><span id="mLL"></span><span id="mEl"></span></div>
       <div class="mrow mdec" id="mDec"></div>
@@ -153,6 +153,7 @@ function buildChrome() {
       <button type="button" data-mt="layers" aria-label="Layers and units">${icon("layers")}</button>
       <button type="button" data-mt="locate" aria-label="My location">${icon("locate")}</button>
       <button type="button" data-mt="print" aria-label="Print map sheets">${icon("print")}</button>
+      <button type="button" data-mt="hud" aria-label="Grid reference box" aria-pressed="${store.get("hud", true)}" title="Show or hide the grid reference">${icon("grid")}</button>
     </div>
     <div class="msheet hide" id="mSheet" role="dialog" aria-modal="false"></div>
     <div class="mfoot">
@@ -167,6 +168,7 @@ function buildChrome() {
     else if (a === "layers") toggleSheet("layers", layersPanel);
     else if (a === "locate") locate();
     else if (a === "print") openPrint();
+    else if (a === "hud") { const on = !store.get("hud", true); store.set("hud", on); $("#mHud").classList.toggle("off", !on); b.setAttribute("aria-pressed", String(on)); }
     else if (a === "close") closeSheet();
     else if (a === "copy") copyText(b.dataset.v, b);
     else if (a === "goto") { const [lon, lat, z] = b.dataset.v.split(",").map(Number); flyTo(lon, lat, z); closeSheet(); }
