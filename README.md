@@ -6,6 +6,29 @@ This repository holds the app, its catalogue and the scripts that build its data
 
 Free to use/modify as needed to tailor to your use case. 
 
+## Screenshots
+
+| | Light | Dark |
+|---|---|---|
+| Home | ![Home, light](docs/screenshots/desktop-home-light.jpg) | ![Home, dark](docs/screenshots/desktop-home-dark.jpg) |
+| A manual | ![A manual, light](docs/screenshots/desktop-manual-light.jpg) | ![A manual, dark](docs/screenshots/desktop-manual-dark.jpg) |
+| Search | ![Search, light](docs/screenshots/desktop-search-light.jpg) | ![Search, dark](docs/screenshots/desktop-search-dark.jpg) |
+| Map | ![Map, light](docs/screenshots/desktop-map-light.jpg) | ![Map, dark](docs/screenshots/desktop-map-dark.jpg) |
+
+On a phone:
+
+<p>
+  <img src="docs/screenshots/phone-home-light.jpg" width="190" alt="Home on a phone, light">
+  <img src="docs/screenshots/phone-manual-light.jpg" width="190" alt="A manual on a phone, light">
+  <img src="docs/screenshots/phone-search-light.jpg" width="190" alt="Search on a phone, light">
+  <img src="docs/screenshots/phone-map-light.jpg" width="190" alt="Map on a phone, light">
+  <br>
+  <img src="docs/screenshots/phone-home-dark.jpg" width="190" alt="Home on a phone, dark">
+  <img src="docs/screenshots/phone-manual-dark.jpg" width="190" alt="A manual on a phone, dark">
+  <img src="docs/screenshots/phone-search-dark.jpg" width="190" alt="Search on a phone, dark">
+  <img src="docs/screenshots/phone-map-dark.jpg" width="190" alt="Map on a phone, dark">
+</p>
+
 ## Get started
 
 ### What you need
@@ -82,6 +105,7 @@ PDFs open in the phone's PDF viewer. Printing map sheets and downloading satelli
 | `server/fmv_server.py` | local web server with HTTP Range support (the map needs it) |
 | `_scripts/` | builders for the catalogue, map data, satellite imagery and drive copies |
 | `offline_maps.md` | design notes and plan for the map, USB and Android work |
+| `docs/screenshots/` | the screenshots in this README |
 
 ## Where each piece comes from
 
