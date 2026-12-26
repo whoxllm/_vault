@@ -54,7 +54,11 @@ class VaultServer(private val context: Context, private val store: VaultStore) {
             headers["Content-Range"] = "bytes */$size"
             return WebResourceResponse(mime, null, 416, "Range Not Satisfiable", headers, ByteArrayInputStream(ByteArray(0)))
         }
-        stream.channel.position(start)
+        // seek; a source that cannot seek (rare) is read forward instead
+        try { stream.channel.position(start) } catch (e: Exception) {
+            var left = start
+            while (left > 0) { val n = stream.skip(left); if (n <= 0) break; left -= n }
+        }
         val length = end - start + 1
         headers["Content-Range"] = "bytes $start-$end/$size"
         headers["Content-Length"] = length.toString()
