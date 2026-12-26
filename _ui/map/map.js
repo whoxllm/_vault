@@ -85,11 +85,15 @@ async function create(host, app, view) {
     M.dem.setupMaplibre(maplibregl);
   }
 
-  const start = view.ll || store.get("ll", null) || [M.base.center[1], M.base.center[0], M.base.centerZoom || 7];
-  // keep the view inside the map data: no panning past its edges, no zooming out beyond it
-  const bb = M.base.bounds, maxBounds = Array.isArray(bb) && bb.length === 4 ? [[bb[0], bb[1]], [bb[2], bb[3]]] : undefined;
+  const saved = view.ll || store.get("ll", null);
+  const start = saved || [M.base.center[1], M.base.center[0], M.base.centerZoom || 7];
+  // keep the view on the map data: zooming out stops where the whole area fits the screen,
+  // and the middle of the screen cannot leave the data's bounds
+  const bb = M.base.bounds, box = Array.isArray(bb) && bb.length === 4 ? [[bb[0], bb[1]], [bb[2], bb[3]]] : null;
+  const clampLL = (c) => !box ? c : new maplibregl.LngLat(Math.min(box[1][0], Math.max(box[0][0], c.lng)), Math.min(box[1][1], Math.max(box[0][1], c.lat)));
   M.map = new maplibregl.Map({
-    container: "fmvMap", style: currentStyle(), center: [start[1], start[0]], zoom: start[2], minZoom: 3, maxZoom: 17.5, maxBounds,
+    container: "fmvMap", style: currentStyle(), center: [start[1], start[0]], zoom: start[2], minZoom: 3, maxZoom: 17.5,
+    transformCameraUpdate: box ? ({ center }) => ({ center: clampLL(center) }) : null,
     attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
     fadeDuration: 150, localIdeographFontFamily: false, hash: false,
   });
@@ -97,6 +101,9 @@ async function create(host, app, view) {
   M.map.on("styleimagemissing", () => addIcons(M.map));
   M.map.on("style.load", () => { addIcons(M.map); refreshGrid(); });
   buildChrome(); credits();
+  const fitZoom = () => { if (!box) return; const cam = M.map.cameraForBounds(box, { padding: 8 }); if (cam) M.map.setMinZoom(Math.max(1, Math.min(cam.zoom, 6))); return cam; };
+  const first = fitZoom(); if (!saved && first) M.map.jumpTo(first);
+  M.map.on("resize", fitZoom);
   M.map.on("load", () => { host.querySelector(".mload")?.remove(); onMove(); });
   M.map.on("move", onMoveLive);
   M.map.on("moveend", onMove);
