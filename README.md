@@ -1,15 +1,16 @@
 # >_vault
 
-An offline browser for a large archive of U.S. military publications (field manuals, technical manuals, doctrine, histories), with an offline topographic map of the continental US. It runs from a folder or a USB drive with no internet connection.
+An offline browser for a large archive of multiple publications with an offline topographic map of the continental US. Runs from a folder or a USB drive with no internet connection.
 
-This repository holds the app and the scripts that build its data. The publications and map data themselves are not stored here; they total roughly 80 GB.
+This repository holds the app and the scripts that build its data. Publications and map data themselves are not stored here; Rough total when downloaded is 80 GB.
+
+Free to use/modify as needed to tailor to your use case. 
 
 ## Running it
 
 - **Manuals only:** open `index.html` in Chrome, Edge or Firefox.
 - **With the map:** start the local server with **Start FMV.bat** (Windows), **Start FMV.command** (Mac) or `sh start-fmv.sh` (Linux). It needs Python 3.8+ and opens the vault at `http://127.0.0.1:8642/`.
 
-The interface has a light and a dark theme; it follows the device setting until you pick one.
 
 ## Folder layout
 
