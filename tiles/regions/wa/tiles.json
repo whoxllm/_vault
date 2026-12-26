@@ -1,0 +1,52 @@
+{
+ "base": [
+  {
+   "file": "base-wa.pmtiles",
+   "bytes": 249768066,
+   "type": "mvt",
+   "minzoom": 0,
+   "maxzoom": 14,
+   "bounds": [
+    -124.7629,
+    45.5369,
+    -116.8494,
+    49.0225
+   ],
+   "center": [
+    -120.80615,
+    47.279700000000005
+   ],
+   "centerZoom": 6,
+   "name": "Protomaps Basemap",
+   "attribution": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>"
+  }
+ ],
+ "terrain": [
+  {
+   "file": "terrain-wa.pmtiles",
+   "bytes": 246507254,
+   "type": "image/webp",
+   "minzoom": 0,
+   "maxzoom": 12,
+   "bounds": [
+    -124.7629,
+    45.5369,
+    -116.8494,
+    49.0225
+   ],
+   "center": [
+    -120.80615,
+    47.2797
+   ],
+   "centerZoom": 0,
+   "name": "terrain-conus",
+   "attribution": "Terrain Tiles: Mapzen/Linux Foundation, hosted by AWS; sources include USGS 3DEP, SRTM, GMTED, ETOPO1"
+  }
+ ],
+ "places": [
+  {
+   "file": "places-wa.json",
+   "bytes": 835623
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "base": [
+  {
+   "file": "base-conus.pmtiles",
+   "bytes": 7627748651,
+   "type": "mvt",
+   "minzoom": 0,
+   "maxzoom": 14,
+   "bounds": [
+    -124.7629,
+    24.5163,
+    -66.9473,
+    49.3933
+   ],
+   "center": [
+    -95.8551,
+    36.954800000000006
+   ],
+   "centerZoom": 6,
+   "name": "Protomaps Basemap",
+   "attribution": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>"
+  }
+ ],
+ "terrain": [
+  {
+   "file": "terrain-conus.pmtiles",
+   "bytes": 6593700693,
+   "type": "image/webp",
+   "minzoom": 0,
+   "maxzoom": 12,
+   "bounds": [
+    -124.7629,
+    24.5163,
+    -66.9473,
+    49.3933
+   ],
+   "center": [
+    -95.8551,
+    36.9548
+   ],
+   "centerZoom": 0,
+   "name": "terrain-conus",
+   "attribution": "Terrain Tiles: Mapzen/Linux Foundation, hosted by AWS; sources include USGS 3DEP, SRTM, GMTED, ETOPO1"
+  }
+ ],
+ "places": [
+  {
+   "file": "places-conus.json",
+   "bytes": 27206114
+  }
+ ],
+ "imagery": []
+}

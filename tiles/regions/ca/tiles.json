@@ -1,0 +1,52 @@
+{
+ "base": [
+  {
+   "file": "base-ca.pmtiles",
+   "bytes": 526131736,
+   "type": "mvt",
+   "minzoom": 0,
+   "maxzoom": 14,
+   "bounds": [
+    -124.4371,
+    32.5017,
+    -114.0902,
+    42.0295
+   ],
+   "center": [
+    -119.26365,
+    37.2656
+   ],
+   "centerZoom": 6,
+   "name": "Protomaps Basemap",
+   "attribution": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>"
+  }
+ ],
+ "terrain": [
+  {
+   "file": "terrain-ca.pmtiles",
+   "bytes": 404276654,
+   "type": "image/webp",
+   "minzoom": 0,
+   "maxzoom": 12,
+   "bounds": [
+    -124.4371,
+    32.5017,
+    -114.0902,
+    42.0295
+   ],
+   "center": [
+    -119.26365,
+    37.2656
+   ],
+   "centerZoom": 0,
+   "name": "terrain-conus",
+   "attribution": "Terrain Tiles: Mapzen/Linux Foundation, hosted by AWS; sources include USGS 3DEP, SRTM, GMTED, ETOPO1"
+  }
+ ],
+ "places": [
+  {
+   "file": "places-ca.json",
+   "bytes": 1858416
+  }
+ ]
+}

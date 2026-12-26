@@ -1,18 +1,12 @@
-# Data lives on the drive, not in git (see README)
+# Large data: manuals come from the source release, maps from this repo's maps release (see README)
 /manuals/
 /views/
 /tiles/*.pmtiles
-/tiles/places-*.json
-/tiles/regions/
-/tiles/tiles.json
+/tiles/regions/*/*.pmtiles
 /maps/*.pdf
 /_meta/
 /_downloads/
 /_build/
-/catalog.csv
-/_ui/data.js
-/_ui/search.js
-/_ui/toc/
 /_ui/maps.js
 
 # Local copies and tool folders
