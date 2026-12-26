@@ -1,4 +1,4 @@
-// Field Manual Vault: offline topographic map view.
+// >_vault: offline topographic map view.
 // Loaded on demand by index.html (needs the local server: PMTiles uses HTTP range requests).
 import * as maplibregl from "../vendor/maplibre-gl.mjs";
 import { buildStyle, contourThresholds, addIcons } from "./style.js";

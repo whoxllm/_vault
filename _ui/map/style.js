@@ -1,4 +1,4 @@
-// Field Manual Vault map style. Original design on the Protomaps OpenStreetMap schema.
+// >_vault map style. Original design on the Protomaps OpenStreetMap schema.
 // Three palettes: light (screen), dark (screen), print (paper, higher contrast).
 
 export const PAL = {

@@ -1,4 +1,4 @@
-# Field Manual Vault
+# >_vault
 
 An offline browser for a large archive of U.S. military publications (field manuals, technical manuals, doctrine, histories), with an offline topographic map of the continental US. It runs from a folder or a USB drive with no internet connection.
 

@@ -1,4 +1,4 @@
-"""Field Manual Vault local server (Python 3.8+, standard library only).
+""">_vault local server (Python 3.8+, standard library only).
 
 Serves the vault folder on 127.0.0.1 with HTTP Range support, which the map
 needs to read .pmtiles archives. Manuals still open without it.
@@ -266,7 +266,7 @@ def free_port(preferred):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Field Manual Vault local server")
+    ap = argparse.ArgumentParser(description=">_vault local server")
     ap.add_argument("--root", default=os.path.dirname(HERE), help="vault folder (default: the folder above server/)")
     ap.add_argument("--port", type=int, default=8642)
     ap.add_argument("--save-dir", help="where printed sheets are saved (default: <root>/maps)")
@@ -283,7 +283,7 @@ def main():
     srv.imagery = Imagery(root)
     srv.save_dir = os.path.abspath(a.save_dir) if a.save_dir else os.path.join(root, "maps")
     url = f"http://127.0.0.1:{srv.server_port}/"
-    print(f"Field Manual Vault is running at {url}")
+    print(f">_vault is running at {url}")
     print("Leave this window open while you use the vault. Close it (or press Ctrl+C) to stop.")
     if not a.no_browser:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()

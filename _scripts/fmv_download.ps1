@@ -1,4 +1,4 @@
-# Field Manual Vault mirror: download -> verify zip -> extract -> verify every file -> delete zip.
+# >_vault mirror: download -> verify zip -> extract -> verify every file -> delete zip.
 # Resumable: re-run any time; finished archives are listed in _meta\done_archives.txt.
 param([string]$Root = 'C:\FMV', [string]$Tag = 'vault-2026-11-09')
 $ErrorActionPreference = 'Stop'

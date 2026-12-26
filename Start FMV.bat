@@ -1,5 +1,5 @@
 @echo off
-title Field Manual Vault
+title ^>_vault
 cd /d "%~dp0"
 where py >nul 2>nul && (py -3 server\fmv_server.py %* & goto :end)
 where python >nul 2>nul && (python server\fmv_server.py %* & goto :end)

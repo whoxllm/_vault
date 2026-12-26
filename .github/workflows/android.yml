@@ -45,19 +45,19 @@ jobs:
         run: gradle -p android assembleRelease --no-daemon --stacktrace
 
       - name: Name the file
-        run: cp android/app/build/outputs/apk/release/app-release.apk "FieldManualVault-${{ github.run_number }}.apk"
+        run: cp android/app/build/outputs/apk/release/app-release.apk "vault-${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: FieldManualVault-apk
-          path: FieldManualVault-*.apk
+          name: vault-apk
+          path: vault-*.apk
 
       - name: Publish as the latest app release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete app-latest --yes --cleanup-tag || true
-          gh release create app-latest FieldManualVault-*.apk \
+          gh release create app-latest vault-*.apk \
             --title "Android app, build ${{ github.run_number }}" \
             --notes "Install on an Android phone: download the APK, open it and allow installing from this source. Then pick the vault folder (on the phone, an SD card or a USB drive)." \
             --prerelease --target "${{ github.sha }}"

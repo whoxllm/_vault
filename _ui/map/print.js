@@ -160,7 +160,7 @@ async function exportPdf() {
     const { jsPDF } = window.jspdf;
     const a = mapAreaMM(), units = M.units;
     const doc = new jsPDF({ unit: "mm", format: [a.pw, a.ph], orientation: P.orient, compress: true });
-    doc.setProperties({ title: "Map sheets", creator: "Field Manual Vault", subject: "Topographic map sheets 1:" + P.scale });
+    doc.setProperties({ title: "Map sheets", creator: ">_vault", subject: "Topographic map sheets 1:" + P.scale });
     const names = [];
     for (let i = 0; i < P.frames.length; i++) {
       prog(i, P.frames.length, `Rendering sheet ${i + 1} of ${P.frames.length}… keep this tab in front.`);
@@ -264,7 +264,7 @@ function drawSheet(doc, a, f, r, idx, total, place, units) {
   doc.text(doc.splitTextToSize(`Grid zone ${[...zones].join(", ")} · 100 km square${sqs.size > 1 ? "s" : ""} ${[...sqs].join(", ")}`, colW - 4), x3, yb + 4);
   doc.setTextColor(...grey); doc.setFontSize(6.2);
   doc.text(doc.splitTextToSize((P.look === "sat" ? "Imagery: USDA, USGS The National Map: Orthoimagery. " : "") + "Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright. Terrain: Mapzen / AWS Terrain Tiles; sources include USGS 3DEP, SRTM, GMTED. Declination: World Magnetic Model (NOAA / BGS).", colW - 4), x3, yb + 10);
-  doc.text(`Printed ${new Date().toISOString().slice(0, 10)} · Field Manual Vault`, x3, yb + 27);
+  doc.text(`Printed ${new Date().toISOString().slice(0, 10)} · >_vault`, x3, yb + 27);
 }
 function pickBar(mmPerUnit, maxMM) {
   for (const n of [10, 5, 4, 3, 2, 1, 0.5, 0.25]) if (n * mmPerUnit <= maxMM) return n;

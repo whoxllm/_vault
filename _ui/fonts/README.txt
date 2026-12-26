@@ -1,4 +1,4 @@
-Fonts for the Field Manual Vault interface (index.html and the map view).
+Fonts for the >_vault interface (index.html and the map view).
 
 Roboto-var.woff   Roboto, variable (weight 100-900, width 75-100%), Latin subset.
                   Licence: SIL Open Font License 1.1, see OFL-Roboto.txt.

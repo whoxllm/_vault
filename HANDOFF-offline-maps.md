@@ -1,4 +1,4 @@
-# Handoff: Field Manual Vault — offline maps, USB drive and Android
+# Handoff: >_vault — offline maps, USB drive and Android
 
 This file picks up the vault work from a Claude (Cowork) session so it can carry on in Claude Code from `C:\FMV`. It covers what exists now, the decisions already made, and the build plan for the next stage.
 

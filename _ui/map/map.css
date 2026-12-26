@@ -1,4 +1,4 @@
-/* Field Manual Vault map view. Uses the app's theme tokens (--paper, --ink, --brown, …). */
+/* >_vault map view. Uses the app's theme tokens (--paper, --ink, --brown, …). */
 .mapv{position:absolute;inset:0}
 .mapwrap{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
 .mapc{position:absolute;inset:0}
